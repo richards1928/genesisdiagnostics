@@ -20,7 +20,7 @@ export function Hero() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
         <div className="max-w-xl">
           
-          <div className="hero-fade-up">
+          <div className="hero-headline-enter">
             <div className="eyebrow-dark mb-4 md:mb-6">
               GENESIS DIAGNOSTICS & IMAGING CENTRE
             </div>

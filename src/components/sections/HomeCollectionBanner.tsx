@@ -19,9 +19,9 @@ export function HomeCollectionBanner({
           <Home className="w-7 h-7 text-white" />
         </div>
         <div>
-          <h3 className="text-xl md:text-2xl font-heading font-extrabold text-white mb-1.5">
+          <h2 className="text-xl md:text-2xl font-heading font-extrabold text-white mb-1.5">
             Free home sample collection within 3 km
-          </h3>
+          </h2>
           <p className="text-slate-300 text-base md:text-lg font-medium">
             ₹200 beyond 3 km
           </p>

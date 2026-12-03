@@ -22,7 +22,7 @@ export function Footer() {
                 />
               </Link>
             </div>
-            <h3 className="text-lg font-heading font-bold mb-2 md:mb-4 text-white">Genesis Diagnostics & Imaging Centre</h3>
+            <h2 className="text-lg font-heading font-bold mb-2 md:mb-4 text-white">Genesis Diagnostics & Imaging Centre</h2>
             <p className="text-slate-300 text-sm leading-relaxed mb-2 font-medium">
               {genesisData.tagline}
             </p>
@@ -33,7 +33,7 @@ export function Footer() {
 
           {/* Quick Links */}
           <div className="col-span-1">
-            <h3 className="text-lg font-heading font-bold mb-3 md:mb-4 text-white">Quick Links</h3>
+            <h2 className="text-lg font-heading font-bold mb-3 md:mb-4 text-white">Quick Links</h2>
             <ul className="space-y-2 md:space-y-3 text-sm">
               <li><Link to="/" className="text-slate-300 hover:text-accent transition-colors">Home</Link></li>
               <li><Link to="/about" className="text-slate-300 hover:text-accent transition-colors">About Us</Link></li>
@@ -46,7 +46,7 @@ export function Footer() {
 
           {/* Services */}
           <div className="col-span-1">
-            <h3 className="text-lg font-heading font-bold mb-3 md:mb-4 text-white">Services</h3>
+            <h2 className="text-lg font-heading font-bold mb-3 md:mb-4 text-white">Services</h2>
             <ul className="space-y-2 md:space-y-3 text-sm">
               <li><Link to="/services" className="text-slate-300 hover:text-accent transition-colors">Diagnostic Tests</Link></li>
               <li><Link to="/tests" className="text-slate-300 hover:text-accent transition-colors">Radiology Services</Link></li>
@@ -57,7 +57,7 @@ export function Footer() {
 
           {/* Contact Info */}
           <div className="col-span-2 md:col-span-1">
-            <h3 className="text-lg font-heading font-bold mb-3 md:mb-4 text-white">Contact Us</h3>
+            <h2 className="text-lg font-heading font-bold mb-3 md:mb-4 text-white">Contact Us</h2>
             <ul className="space-y-3 md:space-y-4 text-sm mb-5 md:mb-6">
               <li className="flex items-start">
                 <MapPin className="h-5 w-5 text-accent mr-3 mt-1 flex-shrink-0" />

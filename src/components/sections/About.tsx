@@ -30,7 +30,7 @@ export function About() {
                 <Activity className="w-6 h-6 text-medical" />
               </div>
               <div>
-                <h4 className="font-heading font-bold text-primary">Trusted by the Community</h4>
+                <h3 className="font-heading font-bold text-primary">Trusted by the Community</h3>
                 <p className="text-sm text-slate-500">Consistently highly rated by our patients</p>
               </div>
             </div>

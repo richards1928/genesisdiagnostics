@@ -150,15 +150,15 @@ function AdvancedDiagnosticsPreview() {
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
             <div className="border-l-2 border-medical pl-4">
-              <h4 className="font-bold mb-1">Genomic Tests</h4>
+              <h3 className="font-bold mb-1">Genomic Tests</h3>
               <p className="text-sm text-slate-300">Sequencing & Panels</p>
             </div>
             <div className="border-l-2 border-medical pl-4">
-              <h4 className="font-bold mb-1">Molecular</h4>
+              <h3 className="font-bold mb-1">Molecular</h3>
               <p className="text-sm text-slate-300">Oncology & Infectious</p>
             </div>
             <div className="border-l-2 border-medical pl-4">
-              <h4 className="font-bold mb-1">Microbiome</h4>
+              <h3 className="font-bold mb-1">Microbiome</h3>
               <p className="text-sm text-slate-300">Gut & Preventive</p>
             </div>
           </div>
@@ -185,7 +185,7 @@ export function Home() {
       <AdvancedDiagnosticsPreview />
       <WhyGenesis />
       <HomeCollectionBanner />
-      <Location showHomeCollection={false} showBottomCta={false} />
+      <Location showHomeCollection={false} showBottomCta={false} headingAs="h2" />
     </>
   );
 }

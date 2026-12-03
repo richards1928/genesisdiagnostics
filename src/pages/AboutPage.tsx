@@ -20,7 +20,7 @@ function AboutHero() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
         <div className="max-w-xl">
-          <div className="hero-fade-up">
+          <div className="hero-headline-enter">
             <div className="eyebrow-dark mb-4">
               About Genesis
             </div>
@@ -133,7 +133,7 @@ function FounderSection() {
           {/* Right Column - Founder Info (strictly 60%) */}
           <div className="w-full md:w-[60%] md:flex-none p-8 md:p-12 lg:p-16 flex flex-col justify-center">
             
-            <div className="inline-block mb-6 px-3 py-1 rounded-full bg-medical/10 border border-medical/20 text-medical font-bold text-xs tracking-wider uppercase w-max glow-red">
+            <div className="inline-block mb-6 px-3 py-1 rounded-full bg-medical/10 border border-medical/20 text-medical-dark font-semibold text-xs tracking-wider uppercase w-max glow-red">
               Meet the Founder
             </div>
             

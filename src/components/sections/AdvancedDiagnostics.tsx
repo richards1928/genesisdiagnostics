@@ -131,33 +131,36 @@ export function AdvancedDiagnostics() {
               style={{ transitionDelay: `${(idx % 4) * 90}ms` }}
               className="reveal bg-white rounded-2xl border border-border/60 shadow-sm overflow-hidden transition-shadow duration-300 hover:shadow-md"
             >
-              <button 
-                type="button"
-                aria-expanded={openCategory === idx}
-                onClick={() => setOpenCategory(openCategory === idx ? null : idx)}
-                className="w-full px-6 py-6 md:px-8 flex items-center justify-between bg-white focus:outline-none"
-              >
-                <div className="flex items-center text-left">
-                  <div className="w-12 h-12 rounded-xl bg-medical/10 flex items-center justify-center mr-4 md:mr-6 flex-shrink-0 glow-red">
-                    <cat.icon className="w-6 h-6 text-medical" />
+              <h3 className="m-0">
+                <button 
+                  type="button"
+                  aria-expanded={openCategory === idx}
+                  onClick={() => setOpenCategory(openCategory === idx ? null : idx)}
+                  className="w-full px-6 py-6 md:px-8 flex items-center justify-between bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+                >
+                  <div className="flex items-center text-left">
+                    <div className="w-12 h-12 rounded-xl bg-medical/10 flex items-center justify-center mr-4 md:mr-6 flex-shrink-0 glow-red">
+                      <cat.icon className="w-6 h-6 text-medical" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <span className="block text-xl md:text-2xl font-heading font-bold text-primary">
+                        {cat.title}
+                      </span>
+                      <span className="block text-sm font-normal text-slate-500 mt-1 line-clamp-2 md:line-clamp-none">
+                        {cat.subtitle}
+                      </span>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="text-xl md:text-2xl font-heading font-bold text-primary">
-                      {cat.title}
-                    </h3>
-                    <p className="text-sm text-slate-500 mt-1 line-clamp-2 md:line-clamp-none">
-                      {cat.subtitle}
-                    </p>
+                  <div className="ml-4 flex-shrink-0">
+                    <ChevronDown
+                      aria-hidden="true"
+                      className={`w-6 h-6 transition-transform duration-300 ${
+                        openCategory === idx ? 'rotate-180 text-medical' : 'text-slate-400'
+                      }`}
+                    />
                   </div>
-                </div>
-                <div className="ml-4 flex-shrink-0">
-                  <ChevronDown
-                    className={`w-6 h-6 transition-transform duration-300 ${
-                      openCategory === idx ? 'rotate-180 text-medical' : 'text-slate-400'
-                    }`}
-                  />
-                </div>
-              </button>
+                </button>
+              </h3>
 
               <div 
                 className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
@@ -194,9 +197,9 @@ export function AdvancedDiagnostics() {
 
         <div className="reveal mt-16 bg-primary text-white rounded-3xl p-8 md:p-12 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-6 text-center md:text-left">
           <div className="max-w-2xl">
-            <h3 className="text-2xl md:text-3xl font-heading font-extrabold text-white mb-2">
+            <h2 className="text-2xl md:text-3xl font-heading font-extrabold text-white mb-2">
               Need help choosing a test?
-            </h3>
+            </h2>
             <p className="text-slate-300 text-base md:text-lg leading-relaxed">
               Contact Genesis Diagnostics & Imaging Centre for enquiries about available testing services.
             </p>

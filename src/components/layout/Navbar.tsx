@@ -68,10 +68,14 @@ export function Navbar() {
           {/* Mobile menu button */}
           <div className="flex items-center md:hidden">
             <button
+              type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="text-text-primary hover:text-medical focus:outline-none"
+              aria-label={isOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={isOpen}
+              aria-controls="mobile-menu"
+              className="p-2 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg text-text-primary hover:text-medical focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
-              {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              {isOpen ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
             </button>
           </div>
         </div>
@@ -79,7 +83,7 @@ export function Navbar() {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden bg-white border-t border-border">
+        <div id="mobile-menu" className="md:hidden bg-white border-t border-border">
           <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
             <NavLink to="/" onClick={() => setIsOpen(false)} className={mobileLinkClass}>Home</NavLink>
             <NavLink to="/about" onClick={() => setIsOpen(false)} className={mobileLinkClass}>About</NavLink>

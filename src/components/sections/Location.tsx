@@ -4,15 +4,19 @@ import { genesisData } from '../../data/genesis';
 interface LocationProps {
   showHomeCollection?: boolean;
   showBottomCta?: boolean;
+  headingAs?: 'h1' | 'h2';
 }
 
 export function Location({
   showHomeCollection = true,
   showBottomCta = true,
+  headingAs = 'h1',
 }: LocationProps) {
   const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(genesisData.address)}`;
   const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(genesisData.address)}&output=embed`;
   const phoneLink = `tel:${genesisData.phone.replace(/\s+/g, '')}`;
+  const SectionHeading = headingAs;
+  const SubHeading = headingAs === 'h1' ? 'h2' : 'h3';
 
   return (
     <section id="location-section" className="py-24 bg-[#F5FCFE]">
@@ -20,9 +24,9 @@ export function Location({
 
         {/* Contact Hero */}
         <div className="reveal text-center max-w-3xl mx-auto mb-16">
-          <h1 className="text-4xl md:text-5xl font-heading font-extrabold text-primary mb-6 tracking-tight">
+          <SectionHeading className="text-4xl md:text-5xl font-heading font-extrabold text-primary mb-6 tracking-tight">
             Contact Genesis Diagnostic
-          </h1>
+          </SectionHeading>
           <p className="text-lg text-slate-600 leading-relaxed">
             Visit us in Gokul Plots or call us for diagnostic test enquiries and sample collection.
           </p>
@@ -41,7 +45,7 @@ export function Location({
                   <MapPin className="h-6 w-6 text-medical" />
                 </div>
                 <div className="ml-5">
-                  <h4 className="text-lg font-heading font-bold text-primary mb-1">Address</h4>
+                  <SubHeading className="text-lg font-heading font-bold text-primary mb-1">Address</SubHeading>
                   <p className="text-slate-600 leading-relaxed">
                     660, 9th Phase, Venkata Ramana Colony,<br />
                     Gokul Plots, Hyderabad, Telangana 500085
@@ -54,7 +58,7 @@ export function Location({
                   <Phone className="h-6 w-6 text-medical" />
                 </div>
                 <div className="ml-5">
-                  <h4 className="text-lg font-heading font-bold text-primary mb-1">Phone</h4>
+                  <SubHeading className="text-lg font-heading font-bold text-primary mb-1">Phone</SubHeading>
                   <a href={phoneLink} className="text-slate-600 leading-relaxed hover:text-medical transition-colors text-lg font-medium block">
                     +91 97015 52056
                   </a>
@@ -66,7 +70,7 @@ export function Location({
                   <Clock className="h-6 w-6 text-medical" />
                 </div>
                 <div className="ml-5">
-                  <h4 className="text-lg font-heading font-bold text-primary mb-1">Timing</h4>
+                  <SubHeading className="text-lg font-heading font-bold text-primary mb-1">Timing</SubHeading>
                   <p className="text-slate-600 leading-relaxed font-medium">
                     {genesisData.hours}
                   </p>
@@ -131,7 +135,7 @@ export function Location({
               <div className="w-16 h-16 bg-medical/10 rounded-2xl flex items-center justify-center mb-6 glow-red flex-shrink-0">
                 <Stethoscope className="w-8 h-8 text-medical" />
               </div>
-              <h3 className="text-2xl font-heading font-extrabold text-primary mb-4">Home Sample Collection</h3>
+              <SubHeading className="text-2xl font-heading font-extrabold text-primary mb-4">Home Sample Collection</SubHeading>
               <p className="text-slate-600 mb-6 leading-relaxed flex-grow">
                 Get your samples collected safely and conveniently from the comfort of your home, with easy scheduling and professional support.
               </p>
@@ -164,9 +168,9 @@ export function Location({
         {showBottomCta && (
           <div className="reveal mt-12 bg-primary text-white rounded-3xl p-8 md:p-12 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-6 text-center md:text-left">
             <div className="max-w-2xl">
-              <h3 className="text-2xl md:text-3xl font-heading font-extrabold text-white mb-2">
+              <SubHeading className="text-2xl md:text-3xl font-heading font-extrabold text-white mb-2">
                 Have a question about a test?
-              </h3>
+              </SubHeading>
               <p className="text-slate-300 text-base md:text-lg leading-relaxed">
                 Call Genesis Diagnostic for enquiries about available tests and services.
               </p>

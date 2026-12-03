@@ -18,7 +18,7 @@ function AdvancedGeneticTestsHero() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
         <div className="max-w-xl">
-          <div className="hero-fade-up">
+          <div className="hero-headline-enter">
             <div className="eyebrow-dark mb-4">
               Advanced Genetic, Molecular & Genomic Testing
             </div>
@@ -71,7 +71,7 @@ function WhatAreAdvancedTests() {
             </div>
 
             <div className="mb-8">
-              <h4 className="font-heading font-bold text-primary text-lg mb-3">Our services include:</h4>
+              <h3 className="font-heading font-bold text-primary text-lg mb-3">Our services include:</h3>
               <p className="text-slate-600 leading-relaxed">
                 Advanced Sequencing <span className="text-medical/50 mx-1">|</span> Targeted Gene Panels <span className="text-medical/50 mx-1">|</span> Molecular Diagnostics <span className="text-medical/50 mx-1">|</span> Molecular Cytogenetics <span className="text-medical/50 mx-1">|</span> Microbiome Testing
               </p>
@@ -124,7 +124,8 @@ function NutritionistProfileSection() {
         <div className="reveal card-hover max-w-5xl mx-auto bg-[#F5FCFE] border border-border/60 rounded-3xl p-8 md:p-12 shadow-sm relative overflow-hidden">
           <img 
             src="/assets/gut-microbiome.webp" 
-            alt="Gut Microbiome Watermark" 
+            alt="" 
+            aria-hidden="true"
             width={900}
             height={900}
             loading="lazy"

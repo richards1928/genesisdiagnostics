@@ -34,7 +34,7 @@ export function TestsAndPrices() {
             <div className="w-12 h-12 rounded-xl bg-medical/10 flex items-center justify-center mr-4 flex-shrink-0 glow-red">
               <Droplet className="w-6 h-6 text-medical" />
             </div>
-            <h3 className="text-2xl font-heading font-extrabold text-primary">Blood Tests</h3>
+            <h2 className="text-2xl font-heading font-extrabold text-primary">Blood Tests</h2>
           </div>
           
           <div className="grid grid-cols-1 lg:grid-cols-2 lg:divide-x divide-border/50">
@@ -69,7 +69,7 @@ export function TestsAndPrices() {
               <div className="w-12 h-12 rounded-xl bg-medical/10 flex items-center justify-center mr-4 flex-shrink-0 glow-red">
                 <ScanLine className="w-6 h-6 text-medical" />
               </div>
-              <h3 className="text-xl font-heading font-extrabold text-primary">Radiology</h3>
+              <h2 className="text-xl font-heading font-extrabold text-primary">Radiology</h2>
             </div>
             <div className="flex-grow">
               {renderTestList(genesisData.testsAndPrices.radiology)}
@@ -85,7 +85,7 @@ export function TestsAndPrices() {
               <div className="w-12 h-12 rounded-xl bg-medical/10 flex items-center justify-center mr-4 flex-shrink-0 glow-red">
                 <FlaskConical className="w-6 h-6 text-medical" />
               </div>
-              <h3 className="text-xl font-heading font-extrabold text-primary">Urine Tests</h3>
+              <h2 className="text-xl font-heading font-extrabold text-primary">Urine Tests</h2>
             </div>
             <div className="flex-grow">
               {renderTestList(genesisData.testsAndPrices.urine)}
