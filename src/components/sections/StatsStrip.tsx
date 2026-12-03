@@ -113,7 +113,7 @@ export function StatsStrip() {
             </div>
             <div>
               <div className="font-heading font-extrabold text-primary text-base md:text-lg leading-tight">
-                Open till 9 PM
+                Open 7:30 AM – 9 PM
               </div>
               <div className="text-sm text-text-secondary">Gokul Plots, Hyderabad</div>
             </div>

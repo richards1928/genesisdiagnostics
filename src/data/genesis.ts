@@ -2,7 +2,7 @@ export const genesisData = {
   name: "Genesis Diagnostics & Imaging Centre",
   category: "Medical Laboratory / Diagnostic Center",
   rating: 5.0,
-  reviewsCount: 24,
+  reviewsCount: 27,
   address: "660, 9th Phase, Venkata Ramana Colony, Gokul Plots, Hyderabad, Telangana 500085",
   phone: "+91 97015 52056",
   tagline: "DIAGNOSTIC TESTING & HEALTH CHECK-UP SERVICES",
@@ -12,7 +12,7 @@ export const genesisData = {
     phone: "+91 97015 52056",
     address: "Plot No.660, Near to Gokul Plots, Venkataramana Colony, KPHB Colony, Hyderabad, Telangana -500085"
   },
-  hours: "Open · Closes 9 PM",
+  hours: "Open daily 7:30 AM – 9:00 PM",
   plusCode: "F9PJ+PM Hyderabad, Telangana",
   reviewsThemes: [
     "Cooperative staff",
@@ -25,9 +25,9 @@ export const genesisData = {
     "Clear explanation of testing procedures"
   ],
   testimonials: [
-    { name: "Juvas Aditya", text: "Polite and cooperative staff, clear explanation of testing procedures." },
-    { name: "Rajesh D", text: "Affordable services and a comfortable patient experience." },
-    { name: "Mahathi Sharma", text: "Hygienic sample collection and experienced technicians." }
+    { name: "Juvas Aditya", rating: 5, text: "Polite and cooperative staff, clear explanation of testing procedures." },
+    { name: "Rajesh D", rating: 5, text: "Affordable services and a comfortable patient experience." },
+    { name: "Mahathi Sharma", rating: 5, text: "Hygienic sample collection and experienced technicians." }
   ],
   services: [
     {
@@ -49,7 +49,7 @@ export const genesisData = {
   ],
   reviews: {
     rating: "5.0",
-    count: 24,
+    count: 27,
     link: "https://maps.google.com/?cid=1234567890",
     themes: [
       {

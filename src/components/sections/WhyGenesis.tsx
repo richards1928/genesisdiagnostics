@@ -87,6 +87,37 @@ export function WhyGenesis() {
             </div>
           ))}
         </div>
+
+        {/* Patient Testimonials */}
+        <div className="mt-12 md:mt-16 flex md:grid md:grid-cols-3 gap-6 lg:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-4 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0">
+          {genesisData.testimonials.map((testimonial, idx) => (
+            <div
+              key={testimonial.name}
+              style={{ transitionDelay: `${(idx % 4) * 90}ms` }}
+              className="reveal card-hover snap-start shrink-0 w-[85vw] max-w-[340px] md:w-auto md:max-w-none bg-slate-50/80 rounded-2xl p-7 border border-border/60 shadow-sm flex flex-col h-full"
+            >
+              <div className="flex items-center gap-0.5 mb-4" aria-label={`${testimonial.rating} out of 5 stars`}>
+                {[...Array(testimonial.rating)].map((_, i) => (
+                  <Star key={i} className="h-4 w-4 text-yellow-400 fill-current" />
+                ))}
+              </div>
+              <p className="text-base text-slate-700 italic leading-relaxed flex-grow mb-6">
+                &ldquo;{testimonial.text}&rdquo;
+              </p>
+              <div className="mt-auto pt-4 border-t border-border/50 flex items-center justify-between gap-3">
+                <span className="font-heading font-bold text-primary text-sm">
+                  {testimonial.name}
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-text-secondary shrink-0">
+                  <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-white border border-border/70 text-[10px] font-bold leading-none shadow-sm">
+                    <span className="bg-gradient-to-tr from-[#4285F4] via-[#EA4335] to-[#34A853] bg-clip-text text-transparent">G</span>
+                  </span>
+                  Google review
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

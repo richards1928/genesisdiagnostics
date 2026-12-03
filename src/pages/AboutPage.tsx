@@ -11,7 +11,7 @@ function AboutHero() {
     >
       <div
         className="absolute inset-0 bg-no-repeat bg-cover bg-[position:80%_center] md:bg-center hero-bg-zoom pointer-events-none"
-        style={{ backgroundImage: "url('/assets/genesis-about-hero.png')" }}
+        style={{ backgroundImage: "url('/assets/genesis-about-hero.webp')" }}
         aria-hidden="true"
       />
       {/* Deep navy gradient overlay on mobile, subtle left side gradient on desktop */}
@@ -118,10 +118,13 @@ function FounderSection() {
           <div className="w-full md:w-[40%] md:flex-none bg-slate-100 relative">
             <div className="absolute inset-0 bg-primary/5 pointer-events-none"></div>
             <img 
-              src="/assets/genesis-founder-bobbili-naleen-kumar.jpg" 
+              src="/assets/genesis-founder-bobbili-naleen-kumar.webp" 
               alt={genesisData.founder.name}
+              width={853}
+              height={1024}
               className="w-full h-auto object-contain md:object-cover md:h-full md:object-[40%_15%] md:min-h-[500px]"
               loading="lazy"
+              decoding="async"
             />
             {/* Subtle brand accents */}
             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-medical"></div>
@@ -180,10 +183,10 @@ function FounderSection() {
 
 function OrthopaedicsSection() {
   const certificates = [
-    { src: "/assets/prathap-board.png", label: "Fellowship & Qualification" },
-    { src: "/assets/prathap-fifa.png", label: "FIFA Diploma in Football Medicine" },
-    { src: "/assets/prathap-ista.png", label: "Doctors Excellence Awards" },
-    { src: "/assets/prathap-times-health.png", label: "Times Health Excellence Awards" }
+    { src: "/assets/prathap-board.webp", label: "Fellowship & Qualification" },
+    { src: "/assets/prathap-fifa.webp", label: "FIFA Diploma in Football Medicine" },
+    { src: "/assets/prathap-ista.webp", label: "Doctors Excellence Awards" },
+    { src: "/assets/prathap-times-health.webp", label: "Times Health Excellence Awards" }
   ];
 
   return (
@@ -205,10 +208,13 @@ function OrthopaedicsSection() {
 
           <div className="w-full bg-[#1a1a1a] rounded-xl overflow-hidden mb-12 shadow-inner border border-border/50 flex justify-center">
             <img 
-              src="/assets/prathap-interview.png" 
+              src="/assets/prathap-interview.webp" 
               alt="Dr. Prathap Parvataneni"
+              width={768}
+              height={512}
               className="w-full max-h-[600px] object-contain"
               loading="lazy"
+              decoding="async"
             />
           </div>
 
@@ -268,8 +274,11 @@ function OrthopaedicsSection() {
                       <img 
                         src={cert.src} 
                         alt={cert.label} 
+                        width={900}
+                        height={675}
                         className="w-full h-full object-contain" 
                         loading="lazy" 
+                        decoding="async"
                       />
                     </div>
                   </div>

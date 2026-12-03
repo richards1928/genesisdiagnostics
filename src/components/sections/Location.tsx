@@ -68,7 +68,7 @@ export function Location({
                 <div className="ml-5">
                   <h4 className="text-lg font-heading font-bold text-primary mb-1">Timing</h4>
                   <p className="text-slate-600 leading-relaxed font-medium">
-                    Open · Closes 9 PM
+                    {genesisData.hours}
                   </p>
                 </div>
               </div>

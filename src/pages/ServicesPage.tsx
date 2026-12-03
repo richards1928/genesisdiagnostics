@@ -10,7 +10,7 @@ function ServicesHero() {
     >
       <div
         className="absolute inset-0 bg-no-repeat bg-cover bg-[position:75%_center] md:bg-center hero-bg-zoom pointer-events-none"
-        style={{ backgroundImage: "url('/assets/genesis-services-hero.png')" }}
+        style={{ backgroundImage: "url('/assets/genesis-services-hero.webp')" }}
         aria-hidden="true"
       />
       {/* Deep navy gradient overlay on mobile, subtle left side gradient on desktop */}

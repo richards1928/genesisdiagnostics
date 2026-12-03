@@ -14,7 +14,9 @@ function WhatWeOffer() {
     {
       title: "Diagnostic Tests",
       description: "Access routine blood and urine testing for everyday health assessments and diagnostic needs. Our diagnostic testing services cover commonly requested laboratory investigations in a convenient and accessible setting.",
-      image: "/assets/what-we-offer-diagnostic-testing.jpg",
+      image: "/assets/what-we-offer-diagnostic-testing.webp",
+      width: 900,
+      height: 502,
       categories: ["Blood Tests", "Urine Tests"],
       ctaText: "Explore Tests",
       link: "/tests",
@@ -23,7 +25,9 @@ function WhatWeOffer() {
     {
       title: "Radiology Services",
       description: "Access radiology services for routine imaging and diagnostic evaluation. Genesis Diagnostics provides X-ray imaging services for commonly requested radiological examinations.",
-      image: "/assets/what-we-offer-radiology.jpg",
+      image: "/assets/what-we-offer-radiology.webp",
+      width: 900,
+      height: 502,
       categories: ["Radiology Services"],
       ctaText: "Explore Services",
       link: "/services",
@@ -32,7 +36,9 @@ function WhatWeOffer() {
     {
       title: "Genetic Tests",
       description: "Access advanced genetic and molecular testing services through our collaboration with Progenics Laboratories Pvt. Ltd. The service portfolio includes advanced sequencing, targeted gene panels, molecular diagnostics, molecular cytogenetics, and microbiome testing.",
-      image: "/assets/advanced-genetic-testing.jpg",
+      image: "/assets/advanced-genetic-testing.webp",
+      width: 900,
+      height: 672,
       categories: ["Genetic & Molecular Tests"],
       ctaText: "Explore Genetic Tests",
       link: "/advanced-genetic-tests",
@@ -41,7 +47,9 @@ function WhatWeOffer() {
     {
       title: "Home Sample Collection",
       description: "Get your samples collected safely and conveniently from the comfort of your home, with easy scheduling and professional support.",
-      image: "/assets/what-we-offer-sample-collection.jpg",
+      image: "/assets/what-we-offer-sample-collection.webp",
+      width: 900,
+      height: 502,
       categories: ["Home Sample Collection"],
       ctaText: "Contact Genesis",
       link: "/contact",
@@ -70,6 +78,10 @@ function WhatWeOffer() {
                 <img 
                   src={item.image} 
                   alt={item.altText} 
+                  width={item.width}
+                  height={item.height}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" 
                 />
               </div>
@@ -123,7 +135,7 @@ function AdvancedDiagnosticsPreview() {
           WebkitMaskImage: 'linear-gradient(to right, transparent, black 40%)',
         }}
       >
-        <img src="/assets/home-dna-bg.jpg" alt="" className="h-full w-full object-cover object-center mix-blend-screen" />
+        <img src="/assets/home-dna-bg.webp" alt="" width={900} height={900} loading="lazy" decoding="async" className="h-full w-full object-cover object-center mix-blend-screen" />
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="max-w-2xl reveal">

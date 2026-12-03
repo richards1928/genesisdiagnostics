@@ -9,7 +9,7 @@ function AdvancedGeneticTestsHero() {
     >
       <div
         className="absolute inset-0 bg-no-repeat bg-cover bg-[position:80%_center] md:bg-center hero-bg-zoom pointer-events-none"
-        style={{ backgroundImage: "url('/assets/genesis-advanced-diagnostics-hero.png')" }}
+        style={{ backgroundImage: "url('/assets/genesis-advanced-diagnostics-hero.webp')" }}
         aria-hidden="true"
       />
       <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_30%_50%,rgba(210,15,17,0.08),transparent_60%)] z-0 mix-blend-screen"></div>
@@ -92,8 +92,12 @@ function WhatAreAdvancedTests() {
           </div>
           <div className="reveal relative rounded-3xl overflow-hidden shadow-sm border border-white/50 aspect-[4/3] md:aspect-auto md:h-[500px]" style={{ transitionDelay: '90ms' }}>
             <img 
-              src="/assets/advanced-genetic-testing.jpg" 
+              src="/assets/advanced-genetic-testing.webp" 
               alt="Advanced Genetic Testing visual representation" 
+              width={900}
+              height={672}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover object-center"
             />
           </div>
@@ -119,8 +123,12 @@ function NutritionistProfileSection() {
 
         <div className="reveal card-hover max-w-5xl mx-auto bg-[#F5FCFE] border border-border/60 rounded-3xl p-8 md:p-12 shadow-sm relative overflow-hidden">
           <img 
-            src="/assets/gut-microbiome.jpg" 
+            src="/assets/gut-microbiome.webp" 
             alt="Gut Microbiome Watermark" 
+            width={900}
+            height={900}
+            loading="lazy"
+            decoding="async"
             className="absolute -right-[2%] -bottom-[2%] w-[45%] md:w-[30%] max-w-[220px] h-auto object-contain mix-blend-multiply opacity-[0.14] pointer-events-none z-0"
           />
           
@@ -175,6 +183,10 @@ function PartneredNetworkSection() {
                 <img 
                   src="/assets/progenics-logo.png" 
                   alt="Progenics Laboratories" 
+                  width={512}
+                  height={144}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-auto object-contain mx-auto"
                 />
               </div>

@@ -14,6 +14,10 @@ export function Footer() {
                 <img 
                   src="/assets/genesis-logo-white.png" 
                   alt="Genesis Diagnostics & Imaging Centre" 
+                  width={480}
+                  height={160}
+                  loading="lazy"
+                  decoding="async"
                   className="w-[200px] md:w-[240px] h-auto object-contain"
                 />
               </Link>

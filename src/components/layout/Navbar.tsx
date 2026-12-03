@@ -44,6 +44,9 @@ export function Navbar() {
               <img 
                 src="/assets/genesis-logo.png" 
                 alt="Genesis Diagnostics & Imaging Centre" 
+                width={359}
+                height={120}
+                decoding="async"
                 className={`w-auto object-contain transition-all duration-300 ${
                   isScrolled ? 'h-[40px] md:h-[46px]' : 'h-[48px] md:h-[60px]'
                 }`}

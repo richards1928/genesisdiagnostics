@@ -1,5 +1,6 @@
 import { Star, ArrowRight, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { genesisData } from '../../data/genesis';
 
 export function Hero() {
   return (
@@ -9,7 +10,7 @@ export function Hero() {
       {/* Background image scales independently of text */}
       <div
         className="absolute inset-0 bg-no-repeat bg-cover bg-[position:82%_center] md:bg-center hero-bg-zoom pointer-events-none"
-        style={{ backgroundImage: "url('/assets/genesis-hero-new.jpg')" }}
+        style={{ backgroundImage: "url('/assets/genesis-hero-new.webp')" }}
         aria-hidden="true"
       />
       {/* Deep navy gradient overlay for mobile readability, side gradient for desktop */}
@@ -59,8 +60,8 @@ export function Hero() {
               ))}
             </div>
             <div className="text-sm flex items-center text-slate-200">
-              <span className="font-bold text-white text-base mr-2">5.0</span>
-              <span>24 Google Reviews</span>
+              <span className="font-bold text-white text-base mr-2">{genesisData.reviews.rating}</span>
+              <span>{genesisData.reviews.count} Google Reviews</span>
             </div>
           </div>
           
