@@ -1,9 +1,19 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { NavLink, Link } from 'react-router-dom';
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const desktopLinkClass = ({ isActive }: { isActive: boolean }) => 
     isActive 
@@ -16,15 +26,27 @@ export function Navbar() {
       : "block px-3 py-2 rounded-md text-base font-medium text-text-primary hover:bg-slate-50 hover:text-medical";
 
   return (
-    <nav className="bg-white border-b border-border sticky top-0 z-50">
+    <nav
+      className={`sticky top-0 z-50 border-b transition-all duration-300 ${
+        isScrolled
+          ? 'bg-white/90 backdrop-blur-md shadow-md border-border/80'
+          : 'bg-white border-border'
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-20">
+        <div
+          className={`flex justify-between transition-all duration-300 ${
+            isScrolled ? 'h-16' : 'h-20'
+          }`}
+        >
           <div className="flex items-center">
             <Link to="/">
               <img 
                 src="/assets/genesis-logo.png" 
                 alt="Genesis Diagnostics & Imaging Centre" 
-                className="h-[48px] md:h-[60px] w-auto object-contain"
+                className={`w-auto object-contain transition-all duration-300 ${
+                  isScrolled ? 'h-[40px] md:h-[46px]' : 'h-[48px] md:h-[60px]'
+                }`}
               />
             </Link>
           </div>

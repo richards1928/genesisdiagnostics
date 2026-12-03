@@ -26,7 +26,7 @@ export default {
         },
         text: {
           primary: '#172B3A',
-          secondary: '#64748B',
+          secondary: '#475569',
         },
         border: {
           DEFAULT: '#E2E8F0',

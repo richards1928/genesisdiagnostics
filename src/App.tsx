@@ -2,6 +2,8 @@ import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'r
 import { useEffect } from 'react';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
+import { MobileCallButton } from './components/layout/MobileCallButton';
+import { useReveal } from './hooks/useReveal';
 import { Home } from './pages/Home';
 import { AboutPage } from './pages/AboutPage';
 import { ServicesPage } from './pages/ServicesPage';
@@ -72,11 +74,17 @@ function CanonicalManager() {
   return null;
 }
 
+function RevealManager() {
+  useReveal();
+  return null;
+}
+
 function App() {
   return (
     <Router>
       <ScrollToTop />
       <CanonicalManager />
+      <RevealManager />
       <div className="min-h-screen flex flex-col">
         <Navbar />
         <main className="flex-grow">
@@ -95,6 +103,7 @@ function App() {
           </Routes>
         </main>
         <Footer />
+        <MobileCallButton />
       </div>
     </Router>
   );

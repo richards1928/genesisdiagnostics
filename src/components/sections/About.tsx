@@ -8,7 +8,7 @@ export function About() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           
           {/* Left Column: Text Content */}
-          <div className="max-w-2xl">
+          <div className="max-w-2xl reveal">
             <h2 className="text-3xl md:text-4xl font-heading font-bold text-primary leading-tight mb-6">
               Our Approach
             </h2>
@@ -37,7 +37,7 @@ export function About() {
           </div>
 
           {/* Right Column: Visual / Structured Card */}
-          <div className="relative">
+          <div className="relative reveal" style={{ transitionDelay: '90ms' }}>
             {/* Background decorative element */}
             <div className="absolute inset-0 bg-gradient-to-tr from-medical/5 to-teal-500/5 rounded-3xl transform rotate-3 scale-105 -z-10 transition-transform duration-500 hover:rotate-6"></div>
             

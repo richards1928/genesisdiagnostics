@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronDown, ChevronUp, Dna, Activity, Microscope } from 'lucide-react';
+import { ChevronDown, Dna, Activity, Microscope, Phone } from 'lucide-react';
 
 export function AdvancedDiagnostics() {
   const categories = [
@@ -114,8 +114,8 @@ export function AdvancedDiagnostics() {
 
   return (
     <section className="py-24 bg-[#F5FCFE]">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="reveal text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-heading font-extrabold text-primary mb-4">
             Advanced Testing Categories
           </h2>
@@ -124,10 +124,16 @@ export function AdvancedDiagnostics() {
           </p>
         </div>
 
-        <div className="space-y-6">
+        <div className="max-w-5xl mx-auto space-y-6">
           {categories.map((cat, idx) => (
-            <div key={idx} className="bg-white rounded-2xl border border-border/60 shadow-sm overflow-hidden transition-all duration-300 hover:shadow-md">
+            <div
+              key={idx}
+              style={{ transitionDelay: `${(idx % 4) * 90}ms` }}
+              className="reveal bg-white rounded-2xl border border-border/60 shadow-sm overflow-hidden transition-shadow duration-300 hover:shadow-md"
+            >
               <button 
+                type="button"
+                aria-expanded={openCategory === idx}
                 onClick={() => setOpenCategory(openCategory === idx ? null : idx)}
                 className="w-full px-6 py-6 md:px-8 flex items-center justify-between bg-white focus:outline-none"
               >
@@ -145,38 +151,40 @@ export function AdvancedDiagnostics() {
                   </div>
                 </div>
                 <div className="ml-4 flex-shrink-0">
-                  {openCategory === idx ? (
-                    <ChevronUp className="w-6 h-6 text-medical" />
-                  ) : (
-                    <ChevronDown className="w-6 h-6 text-slate-400" />
-                  )}
+                  <ChevronDown
+                    className={`w-6 h-6 transition-transform duration-300 ${
+                      openCategory === idx ? 'rotate-180 text-medical' : 'text-slate-400'
+                    }`}
+                  />
                 </div>
               </button>
 
               <div 
-                className={`transition-all duration-500 ease-in-out ${
-                  openCategory === idx ? 'max-h-[2000px] opacity-100' : 'max-h-0 opacity-0'
-                } overflow-hidden`}
+                className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                  openCategory === idx ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                }`}
               >
-                <div className="px-6 pb-8 md:px-8 pt-2">
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {cat.subcategories.map((sub, sIdx) => (
-                      <div key={sIdx} className="bg-slate-50 p-6 rounded-xl border border-border/50">
-                        <h4 className="font-bold text-primary mb-4 pb-2 border-b border-border/60">
-                          {sub.name}
-                        </h4>
-                        {sub.tests.length > 0 && (
-                          <ul className="space-y-3">
-                            {sub.tests.map((test, tIdx) => (
-                              <li key={tIdx} className="flex items-start text-sm text-slate-700">
-                                <span className="w-1.5 h-1.5 rounded-full bg-medical mt-1.5 mr-3 flex-shrink-0"></span>
-                                <span className="leading-relaxed">{test}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </div>
-                    ))}
+                <div className="overflow-hidden">
+                  <div className="px-6 pb-8 md:px-8 pt-2">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                      {cat.subcategories.map((sub, sIdx) => (
+                        <div key={sIdx} className="bg-slate-50 p-6 rounded-xl border border-border/50 flex flex-col h-full">
+                          <h4 className="font-bold text-primary mb-4 pb-2 border-b border-border/60">
+                            {sub.name}
+                          </h4>
+                          {sub.tests.length > 0 && (
+                            <ul className="space-y-3">
+                              {sub.tests.map((test, tIdx) => (
+                                <li key={tIdx} className="flex items-start text-sm text-slate-700">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-medical mt-1.5 mr-3 flex-shrink-0"></span>
+                                  <span className="leading-relaxed">{test}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -184,17 +192,22 @@ export function AdvancedDiagnostics() {
           ))}
         </div>
 
-        <div className="mt-20 text-center bg-white rounded-3xl p-10 border border-border/60 shadow-sm max-w-3xl mx-auto">
-          <h3 className="text-2xl font-heading font-extrabold text-primary mb-3">
-            Need help choosing a test?
-          </h3>
-          <p className="text-slate-600 mb-8 text-lg">
-            Contact Genesis Diagnostics & Imaging Centre for enquiries about available testing services.
-          </p>
-          <a href="tel:+919701552056" className="btn bg-medical hover:bg-medical/90 text-white border-0 px-8 py-3 rounded-xl glow-red-hover inline-flex items-center justify-center transition-all w-full sm:w-auto">
-            Call Genesis Diagnostic
-          </a>
-          <p className="mt-4 font-bold text-primary tracking-wide">+91 97015 52056</p>
+        <div className="reveal mt-16 bg-primary text-white rounded-3xl p-8 md:p-12 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-6 text-center md:text-left">
+          <div className="max-w-2xl">
+            <h3 className="text-2xl md:text-3xl font-heading font-extrabold text-white mb-2">
+              Need help choosing a test?
+            </h3>
+            <p className="text-slate-300 text-base md:text-lg leading-relaxed">
+              Contact Genesis Diagnostics & Imaging Centre for enquiries about available testing services.
+            </p>
+          </div>
+          <div className="flex flex-col items-center md:items-end gap-2 flex-shrink-0">
+            <a href="tel:+919701552056" className="btn bg-medical hover:bg-medical/90 text-white border-0 px-8 py-4 rounded-xl glow-red-hover inline-flex items-center justify-center transition-all text-base font-bold w-full sm:w-auto whitespace-nowrap">
+              <Phone className="mr-2 h-5 w-5 flex-shrink-0" />
+              Call Genesis Diagnostic
+            </a>
+            <p className="font-semibold text-slate-300 tracking-wide text-sm">+91 97015 52056</p>
+          </div>
         </div>
       </div>
     </section>

@@ -5,27 +5,33 @@ import { ArrowRight, Phone, MapPin, Globe } from 'lucide-react';
 function AdvancedGeneticTestsHero() {
   return (
     <section 
-      className="relative w-full min-h-[550px] sm:min-h-[500px] md:min-h-0 md:h-[550px] lg:h-[600px] bg-no-repeat bg-cover bg-[position:80%_center] md:bg-center flex items-center overflow-hidden -mt-[1px] py-20 md:py-0"
-      style={{ backgroundImage: "url('/assets/genesis-advanced-diagnostics-hero.png')" }}
+      className="relative w-full min-h-[550px] sm:min-h-[500px] md:min-h-0 md:h-[550px] lg:h-[600px] flex items-center overflow-hidden -mt-[1px] py-20 md:py-0"
     >
+      <div
+        className="absolute inset-0 bg-no-repeat bg-cover bg-[position:80%_center] md:bg-center hero-bg-zoom pointer-events-none"
+        style={{ backgroundImage: "url('/assets/genesis-advanced-diagnostics-hero.png')" }}
+        aria-hidden="true"
+      />
       <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_30%_50%,rgba(210,15,17,0.08),transparent_60%)] z-0 mix-blend-screen"></div>
       <div className="absolute inset-y-0 left-0 w-full md:w-1/2 bg-gradient-to-r from-[#0B2239]/90 via-[#0B2239]/50 to-transparent pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
         <div className="max-w-xl">
-          <div className="inline-block mb-4 px-3 py-1 rounded-full bg-medical/20 border border-medical/30 text-white font-medium text-sm backdrop-blur-sm uppercase tracking-wide glow-red">
-            Advanced Genetic, Molecular & Genomic Testing
+          <div className="hero-fade-up">
+            <div className="eyebrow-dark mb-4">
+              Advanced Genetic, Molecular & Genomic Testing
+            </div>
+            
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-heading font-extrabold text-white leading-tight mb-6">
+              Advanced Genetic Tests
+            </h1>
           </div>
           
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-heading font-extrabold text-white leading-tight mb-6">
-            Advanced Genetic Tests
-          </h1>
-          
-          <p className="text-lg text-slate-100 leading-relaxed max-w-lg mb-8">
+          <p className="hero-fade-up hero-delay-1 text-lg text-slate-100 leading-relaxed max-w-lg mb-8">
             Advanced genetic and molecular testing services provided in collaboration with Progenics Laboratories Pvt.Ltd.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4">
+          <div className="hero-fade-up hero-delay-2 flex flex-col sm:flex-row gap-4">
             <a href="#test-catalogue" className="btn bg-medical hover:bg-medical/90 text-white border-0 flex items-center justify-center group w-full sm:w-auto glow-red-hover transition-all">
               Explore Tests
               <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
@@ -50,7 +56,7 @@ function WhatAreAdvancedTests() {
     <section className="py-20 bg-[#F5FCFE] border-y border-border/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          <div className="flex flex-col justify-center">
+          <div className="flex flex-col justify-center reveal">
             <h2 className="text-3xl md:text-4xl font-heading font-extrabold text-primary mb-6">
               Advanced Genetic & Molecular Testing
             </h2>
@@ -83,7 +89,7 @@ function WhatAreAdvancedTests() {
               </a>
             </div>
           </div>
-          <div className="relative rounded-3xl overflow-hidden shadow-sm border border-white/50 aspect-[4/3] md:aspect-auto md:h-[500px]">
+          <div className="reveal relative rounded-3xl overflow-hidden shadow-sm border border-white/50 aspect-[4/3] md:aspect-auto md:h-[500px]" style={{ transitionDelay: '90ms' }}>
             <img 
               src="/assets/advanced-genetic-testing.jpg" 
               alt="Advanced Genetic Testing visual representation" 
@@ -99,9 +105,9 @@ function WhatAreAdvancedTests() {
 function NutritionistProfileSection() {
   return (
     <section className="py-20 bg-white">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="text-center mb-12">
+        <div className="text-center mb-12 reveal">
           <h2 className="text-3xl font-heading font-bold text-primary">
             Nutrition & Gut Microbiome Support
           </h2>
@@ -110,7 +116,7 @@ function NutritionistProfileSection() {
           </p>
         </div>
 
-        <div className="bg-[#F5FCFE] border border-border/60 rounded-3xl p-8 md:p-12 shadow-sm relative overflow-hidden">
+        <div className="reveal card-hover max-w-5xl mx-auto bg-[#F5FCFE] border border-border/60 rounded-3xl p-8 md:p-12 shadow-sm relative overflow-hidden">
           <img 
             src="/assets/gut-microbiome.jpg" 
             alt="Gut Microbiome Watermark" 
@@ -141,7 +147,7 @@ function PartneredNetworkSection() {
   return (
     <section className="py-20 bg-white border-t border-border/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+        <div className="text-center mb-16 reveal">
           <div className="inline-flex items-center justify-center p-3 bg-medical/10 rounded-full mb-4 glow-red">
             <Globe className="w-8 h-8 text-medical" />
           </div>
@@ -154,7 +160,7 @@ function PartneredNetworkSection() {
         </div>
 
         <div className="max-w-2xl mx-auto">
-          <div className="bg-[#F5FCFE] border border-border/60 rounded-3xl p-8 md:p-12 shadow-sm text-center flex flex-col items-center gap-6 hover:shadow-md transition-shadow">
+          <div className="reveal card-hover bg-[#F5FCFE] border border-border/60 rounded-3xl p-8 md:p-12 shadow-sm text-center flex flex-col items-center gap-6">
             <div className="w-20 h-20 bg-white rounded-2xl flex items-center justify-center border border-border/50 shadow-sm flex-shrink-0">
               <MapPin className="w-10 h-10 text-medical" />
             </div>

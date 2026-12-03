@@ -1,4 +1,6 @@
+import { Droplet, ScanLine, FlaskConical } from 'lucide-react';
 import { genesisData } from '../../data/genesis';
+import { HomeCollectionBanner } from './HomeCollectionBanner';
 
 export function TestsAndPrices() {
   const renderTestList = (tests: { name: string; price: number }[]) => (
@@ -14,9 +16,9 @@ export function TestsAndPrices() {
 
   return (
     <section id="tests" className="py-24 bg-[#F5FCFE]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="text-center mb-16">
+        <div className="reveal text-center mb-16">
           <h1 className="text-4xl md:text-5xl font-heading font-extrabold text-primary mb-6">
             Tests & Prices
           </h1>
@@ -25,11 +27,12 @@ export function TestsAndPrices() {
           </p>
         </div>
 
+        <div className="max-w-5xl mx-auto">
         {/* Blood Tests (Full Width) */}
-        <div className="bg-white rounded-3xl shadow-sm border border-border/80 overflow-hidden mb-8 md:mb-12">
+        <div className="reveal bg-white rounded-3xl shadow-sm border border-border/80 overflow-hidden mb-8 md:mb-12">
           <div className="flex items-center px-6 md:px-8 py-5 md:py-6 bg-slate-50 border-b border-border/60">
-            <div className="w-14 h-14 rounded-xl bg-medical/10 flex items-center justify-center mr-5 flex-shrink-0 glow-red overflow-hidden">
-              <img src="/assets/blood_tests_icon.jpg" alt="Blood Tests" className="w-full h-full object-contain mix-blend-multiply scale-110" />
+            <div className="w-12 h-12 rounded-xl bg-medical/10 flex items-center justify-center mr-4 flex-shrink-0 glow-red">
+              <Droplet className="w-6 h-6 text-medical" />
             </div>
             <h3 className="text-2xl font-heading font-extrabold text-primary">Blood Tests</h3>
           </div>
@@ -54,14 +57,17 @@ export function TestsAndPrices() {
           </div>
         </div>
 
-        {/* Lower Grid: Radiology, Urine, Home Sample Collection */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+        {/* Lower Grid: Radiology and Urine Tests */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
           
           {/* Radiology */}
-          <div className="bg-white rounded-3xl shadow-sm border border-border/80 overflow-hidden flex flex-col h-full">
+          <div
+            style={{ transitionDelay: '0ms' }}
+            className="reveal card-hover bg-white rounded-3xl shadow-sm border border-border/80 overflow-hidden flex flex-col h-full"
+          >
             <div className="flex items-center px-6 py-5 bg-slate-50 border-b border-border/60">
-              <div className="w-12 h-12 rounded-xl bg-medical/10 flex items-center justify-center mr-4 flex-shrink-0 glow-red overflow-hidden">
-                <img src="/assets/radiology_icon.jpg" alt="Radiology" className="w-full h-full object-contain mix-blend-multiply scale-110" />
+              <div className="w-12 h-12 rounded-xl bg-medical/10 flex items-center justify-center mr-4 flex-shrink-0 glow-red">
+                <ScanLine className="w-6 h-6 text-medical" />
               </div>
               <h3 className="text-xl font-heading font-extrabold text-primary">Radiology</h3>
             </div>
@@ -71,10 +77,13 @@ export function TestsAndPrices() {
           </div>
 
           {/* Urine */}
-          <div className="bg-white rounded-3xl shadow-sm border border-border/80 overflow-hidden flex flex-col h-full">
+          <div
+            style={{ transitionDelay: '90ms' }}
+            className="reveal card-hover bg-white rounded-3xl shadow-sm border border-border/80 overflow-hidden flex flex-col h-full"
+          >
             <div className="flex items-center px-6 py-5 bg-slate-50 border-b border-border/60">
-              <div className="w-12 h-12 rounded-xl bg-medical/10 flex items-center justify-center mr-4 flex-shrink-0 glow-red overflow-hidden">
-                <img src="/assets/urine_tests_icon.jpg" alt="Urine Tests" className="w-full h-full object-contain mix-blend-multiply scale-110" />
+              <div className="w-12 h-12 rounded-xl bg-medical/10 flex items-center justify-center mr-4 flex-shrink-0 glow-red">
+                <FlaskConical className="w-6 h-6 text-medical" />
               </div>
               <h3 className="text-xl font-heading font-extrabold text-primary">Urine Tests</h3>
             </div>
@@ -83,43 +92,12 @@ export function TestsAndPrices() {
             </div>
           </div>
 
-          {/* Home Sample Collection */}
-          <div className="bg-white rounded-3xl shadow-sm border border-border/80 overflow-hidden flex flex-col h-full">
-            <div className="flex items-center px-6 py-5 bg-slate-50 border-b border-border/60">
-              <div className="w-12 h-12 rounded-xl bg-medical/10 flex items-center justify-center mr-4 flex-shrink-0 glow-red overflow-hidden">
-                <img src="/assets/home_collection_icon.jpg" alt="Home Sample Collection" className="w-full h-full object-contain mix-blend-multiply scale-110" />
-              </div>
-              <h3 className="text-xl font-heading font-extrabold text-primary">Home Sample Collection</h3>
-            </div>
-            <div className="flex-grow p-6 flex flex-col justify-center space-y-6">
-              <div className="bg-[#F5FCFE] rounded-2xl p-5 border border-medical/20 relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-16 h-16 bg-medical/5 rounded-bl-full"></div>
-                <div className="flex items-center justify-between relative z-10">
-                  <h4 className="font-bold text-primary">Within 3 km</h4>
-                  <span className="font-extrabold text-medical text-lg bg-white px-4 py-1.5 rounded-xl border border-medical/20 shadow-sm">FREE</span>
-                </div>
-              </div>
-              <div className="flex justify-between items-center px-2">
-                <span className="font-medium text-primary text-base">Beyond 3 km</span>
-                <span className="font-bold text-primary text-lg">₹200</span>
-              </div>
-            </div>
-          </div>
-
+        </div>
         </div>
 
-        {/* Bottom CTA */}
-        <div className="mt-20 text-center bg-white rounded-3xl p-10 md:p-12 border border-border/60 shadow-sm max-w-3xl mx-auto">
-          <h3 className="text-3xl font-heading font-extrabold text-primary mb-4">
-            Need help with a test?
-          </h3>
-          <p className="text-slate-600 mb-10 text-lg">
-            Contact Genesis Diagnostics & Imaging Centre for enquiries about available testing services.
-          </p>
-          <a href="tel:+919701552056" className="btn bg-medical hover:bg-medical/90 text-white border-0 px-10 py-4 rounded-xl glow-red-hover inline-flex items-center justify-center transition-all text-lg font-bold w-full sm:w-auto">
-            Call Genesis Diagnostic
-          </a>
-          <p className="mt-6 font-bold text-primary tracking-wide text-xl">+91 97015 52056</p>
+        {/* Bottom CTA: Home Sample Collection */}
+        <div className="mt-16">
+          <HomeCollectionBanner embedded />
         </div>
 
       </div>

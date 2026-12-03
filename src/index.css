@@ -20,7 +20,7 @@
 
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 px-6 py-3;
+    @apply inline-flex items-center justify-center rounded-md font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 px-6 py-3 active:scale-[0.98];
   }
   
   .btn-primary {
@@ -43,7 +43,159 @@
     box-shadow: 0 0 10px rgba(0, 180, 216, 0.12);
   }
   
+  /* Label pill for dark/photo backgrounds — readable white text with a red dot */
+  .eyebrow-dark {
+    @apply inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white bg-white/10 border border-white/25 backdrop-blur-sm;
+  }
+  .eyebrow-dark::before {
+    content: '';
+    @apply w-2 h-2 rounded-full bg-medical-light shrink-0;
+    box-shadow: 0 0 8px rgba(240, 21, 24, 0.8);
+  }
+
   .btn-outline {
     @apply border border-border bg-white text-text-primary hover:bg-gray-50;
+  }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Calm card hover lift */
+.card-hover {
+  transition: transform 300ms ease, box-shadow 300ms ease, border-color 300ms ease;
+}
+
+.reveal.card-hover {
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 300ms ease, border-color 300ms ease;
+}
+
+.reveal.revealed.card-hover {
+  transition: transform 300ms ease, box-shadow 300ms ease, border-color 300ms ease;
+}
+
+.card-hover:hover,
+.reveal.in.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px -8px rgba(15, 23, 42, 0.12), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+  transition: transform 300ms ease, box-shadow 300ms ease, border-color 300ms ease;
+  transition-delay: 0ms !important;
+}
+
+/* Button tactile press */
+.btn:active {
+  transform: scale(0.98);
+}
+
+/* Hero load animations */
+@keyframes heroZoomOut {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-bg-zoom {
+  animation: heroZoomOut 8s ease-out forwards;
+  will-change: transform;
+}
+
+.hero-fade-up {
+  opacity: 0;
+  animation: heroFadeUp 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+.hero-delay-1 {
+  animation-delay: 120ms;
+}
+
+.hero-delay-2 {
+  animation-delay: 240ms;
+}
+
+.hero-delay-3 {
+  animation-delay: 360ms;
+}
+
+/* Soft pulse for mobile floating call button */
+@keyframes softCallPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  70% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+.call-pulse {
+  animation: softCallPulse 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .reveal,
+  .reveal.in {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    transition-delay: 0ms !important;
+  }
+
+  .hero-bg-zoom,
+  .hero-fade-up,
+  .call-pulse {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .card-hover,
+  .card-hover:hover,
+  .reveal.in.card-hover:hover,
+  .btn,
+  .btn:active {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
 }
