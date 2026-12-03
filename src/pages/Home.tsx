@@ -173,7 +173,7 @@ export function Home() {
       <AdvancedDiagnosticsPreview />
       <WhyGenesis />
       <HomeCollectionBanner />
-      <Location showHomeCollection={false} />
+      <Location showHomeCollection={false} showBottomCta={false} />
     </>
   );
 }

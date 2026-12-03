@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { About } from '../components/sections/About';
 import { genesisData } from '../data/genesis';
-import { MapPin, Phone, Clock, Award, GraduationCap, CheckCircle, Droplet, ScanLine, Dna, Home, ArrowRight } from 'lucide-react';
+import { Phone, Award, GraduationCap, CheckCircle, Droplet, ScanLine, Dna, Home, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 function AboutHero() {
@@ -14,8 +14,9 @@ function AboutHero() {
         style={{ backgroundImage: "url('/assets/genesis-about-hero.png')" }}
         aria-hidden="true"
       />
-      {/* Subtle overlay only on the far left to guarantee text readability without darkening the right side */}
-      <div className="absolute inset-y-0 left-0 w-full md:w-1/2 bg-gradient-to-r from-[#0B2239]/90 via-[#0B2239]/40 to-transparent pointer-events-none"></div>
+      {/* Deep navy gradient overlay on mobile, subtle left side gradient on desktop */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0B2239]/70 via-[#0B2239]/80 to-[#0B2239]/95 pointer-events-none md:hidden"></div>
+      <div className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-[#0B2239]/90 via-[#0B2239]/40 to-transparent pointer-events-none hidden md:block"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
         <div className="max-w-xl">
@@ -294,30 +295,6 @@ export function AboutPage() {
       <ServicesAtAGlance />
       <FounderSection />
       <OrthopaedicsSection />
-      
-      {/* Simple Location Strip */}
-      <section className="py-20 bg-primary text-white text-center">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto reveal">
-            <h2 className="text-3xl font-heading font-extrabold mb-8">Visit Genesis Diagnostic</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
-              <div className="flex flex-col items-center">
-                <MapPin className="w-6 h-6 text-accent mb-3" />
-                <p className="text-sm text-slate-300">{genesisData.address}</p>
-              </div>
-              <div className="flex flex-col items-center">
-                <Phone className="w-6 h-6 text-accent mb-3" />
-                <a href="tel:+919701552056" className="text-sm font-medium hover:text-accent transition-colors">{genesisData.phone}</a>
-              </div>
-              <div className="flex flex-col items-center">
-                <Clock className="w-6 h-6 text-accent mb-3" />
-                <p className="text-sm text-slate-300">{genesisData.hours}</p>
-              </div>
-            </div>
-            <Link to="/contact" className="btn bg-medical hover:bg-medical/90 text-white border-0 glow-red-hover transition-all">Get Directions</Link>
-          </div>
-        </div>
-      </section>
     </>
   );
 }

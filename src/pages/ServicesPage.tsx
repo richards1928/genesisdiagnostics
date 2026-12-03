@@ -13,8 +13,9 @@ function ServicesHero() {
         style={{ backgroundImage: "url('/assets/genesis-services-hero.png')" }}
         aria-hidden="true"
       />
-      {/* Subtle overlay only on the far left to guarantee text readability without darkening the right side */}
-      <div className="absolute inset-y-0 left-0 w-full md:w-1/2 bg-gradient-to-r from-[#0B2239]/95 via-[#0B2239]/70 to-transparent pointer-events-none"></div>
+      {/* Deep navy gradient overlay on mobile, subtle left side gradient on desktop */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0B2239]/70 via-[#0B2239]/80 to-[#0B2239]/95 pointer-events-none md:hidden"></div>
+      <div className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-[#0B2239]/95 via-[#0B2239]/70 to-transparent pointer-events-none hidden md:block"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
         <div className="max-w-xl">

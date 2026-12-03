@@ -3,9 +3,13 @@ import { genesisData } from '../../data/genesis';
 
 interface LocationProps {
   showHomeCollection?: boolean;
+  showBottomCta?: boolean;
 }
 
-export function Location({ showHomeCollection = true }: LocationProps) {
+export function Location({
+  showHomeCollection = true,
+  showBottomCta = true,
+}: LocationProps) {
   const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(genesisData.address)}`;
   const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(genesisData.address)}&output=embed`;
   const phoneLink = `tel:${genesisData.phone.replace(/\s+/g, '')}`;
@@ -24,7 +28,7 @@ export function Location({ showHomeCollection = true }: LocationProps) {
           </p>
         </div>
 
-        <div className={`grid grid-cols-1 ${showHomeCollection ? 'lg:grid-cols-3' : 'lg:grid-cols-2'} gap-8 mb-16`}>
+        <div className={`grid grid-cols-1 ${showHomeCollection ? 'lg:grid-cols-3' : 'lg:grid-cols-2'} gap-8 ${showBottomCta ? 'mb-16' : ''}`}>
 
           {/* Contact Info Card */}
           <div
@@ -157,22 +161,24 @@ export function Location({ showHomeCollection = true }: LocationProps) {
         </div>
 
         {/* Bottom CTA */}
-        <div className="reveal mt-12 bg-primary text-white rounded-3xl p-8 md:p-12 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-6 text-center md:text-left">
-          <div className="max-w-2xl">
-            <h3 className="text-2xl md:text-3xl font-heading font-extrabold text-white mb-2">
-              Have a question about a test?
-            </h3>
-            <p className="text-slate-300 text-base md:text-lg leading-relaxed">
-              Call Genesis Diagnostic for enquiries about available tests and services.
-            </p>
+        {showBottomCta && (
+          <div className="reveal mt-12 bg-primary text-white rounded-3xl p-8 md:p-12 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-6 text-center md:text-left">
+            <div className="max-w-2xl">
+              <h3 className="text-2xl md:text-3xl font-heading font-extrabold text-white mb-2">
+                Have a question about a test?
+              </h3>
+              <p className="text-slate-300 text-base md:text-lg leading-relaxed">
+                Call Genesis Diagnostic for enquiries about available tests and services.
+              </p>
+            </div>
+            <div className="flex-shrink-0">
+              <a href={phoneLink} className="btn bg-medical hover:bg-medical/90 text-white border-0 px-8 py-4 rounded-xl glow-red-hover transition-all inline-flex items-center justify-center font-bold w-full sm:w-auto whitespace-nowrap">
+                <Phone className="mr-2 h-5 w-5 flex-shrink-0" />
+                Call +91 97015 52056
+              </a>
+            </div>
           </div>
-          <div className="flex-shrink-0">
-            <a href={phoneLink} className="btn bg-medical hover:bg-medical/90 text-white border-0 px-8 py-4 rounded-xl glow-red-hover transition-all inline-flex items-center justify-center font-bold w-full sm:w-auto whitespace-nowrap">
-              <Phone className="mr-2 h-5 w-5 flex-shrink-0" />
-              Call +91 97015 52056
-            </a>
-          </div>
-        </div>
+        )}
 
       </div>
     </section>

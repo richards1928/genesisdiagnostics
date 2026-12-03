@@ -1,21 +1,23 @@
 import { useEffect, useRef, useState } from 'react';
 import { Star, MessageSquareQuote, Home, Clock } from 'lucide-react';
+import { genesisData } from '../../data/genesis';
+
+const TARGET_RATING = Number(genesisData.reviews.rating);
+const TARGET_REVIEWS = genesisData.reviews.count;
 
 export function StatsStrip() {
   const sectionRef = useRef<HTMLElement | null>(null);
-  const [hasAnimated, setHasAnimated] = useState(false);
-  const [rating, setRating] = useState(5.0);
-  const [reviews, setReviews] = useState(24);
-  const [distance, setDistance] = useState(3);
-  const [closingHour, setClosingHour] = useState(9);
+  const hasAnimatedRef = useRef<boolean>(false);
+  const [rating, setRating] = useState(TARGET_RATING);
+  const [reviews, setReviews] = useState(TARGET_REVIEWS);
 
   useEffect(() => {
     const el = sectionRef.current;
-    if (!el || hasAnimated) return;
+    if (!el || hasAnimatedRef.current) return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
-      setHasAnimated(true);
+      hasAnimatedRef.current = true;
       return;
     }
 
@@ -30,32 +32,26 @@ export function StatsStrip() {
         const progress = Math.min(elapsed / duration, 1);
         const eased = 1 - Math.pow(1 - progress, 3);
 
-        setRating(5.0 * eased);
-        setReviews(Math.round(24 * eased));
-        setDistance(Math.max(1, Math.round(3 * eased)));
-        setClosingHour(Math.max(1, Math.round(9 * eased)));
+        setRating(TARGET_RATING * eased);
+        setReviews(Math.round(TARGET_REVIEWS * eased));
 
         if (progress < 1) {
           rafId = requestAnimationFrame(tick);
         } else {
-          setRating(5.0);
-          setReviews(24);
-          setDistance(3);
-          setClosingHour(9);
+          setRating(TARGET_RATING);
+          setReviews(TARGET_REVIEWS);
         }
       };
 
       setRating(0);
       setReviews(0);
-      setDistance(0);
-      setClosingHour(0);
       rafId = requestAnimationFrame(tick);
     };
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setHasAnimated(true);
+        if (entries[0]?.isIntersecting && !hasAnimatedRef.current) {
+          hasAnimatedRef.current = true;
           startCountUp();
           observer.disconnect();
         }
@@ -69,7 +65,7 @@ export function StatsStrip() {
       observer.disconnect();
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, [hasAnimated]);
+  }, []);
 
   return (
     <section ref={sectionRef} className="bg-white border-b border-border/80 shadow-sm">
@@ -104,10 +100,10 @@ export function StatsStrip() {
               <Home className="w-5 h-5 text-medical" />
             </div>
             <div>
-              <div className="font-heading font-extrabold text-primary text-base md:text-lg leading-tight tabular-nums">
+              <div className="font-heading font-extrabold text-primary text-base md:text-lg leading-tight">
                 Free home collection
               </div>
-              <div className="text-sm text-text-secondary tabular-nums">within {distance} km</div>
+              <div className="text-sm text-text-secondary">within 3 km</div>
             </div>
           </div>
 
@@ -116,8 +112,8 @@ export function StatsStrip() {
               <Clock className="w-5 h-5 text-medical" />
             </div>
             <div>
-              <div className="font-heading font-extrabold text-primary text-base md:text-lg leading-tight tabular-nums">
-                Open till {closingHour} PM
+              <div className="font-heading font-extrabold text-primary text-base md:text-lg leading-tight">
+                Open till 9 PM
               </div>
               <div className="text-sm text-text-secondary">Gokul Plots, Hyderabad</div>
             </div>
